@@ -1,0 +1,40 @@
+{
+  "name": "case-solver-online",
+  "version": "1.0.0",
+  "description": "Browser-based multiplayer detective game in Turkish",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve -s . -p 3000",
+    "dev": "npx live-server --port=3000 --open=/index.html",
+    "build": "npm run optimize",
+    "optimize": "echo 'Optimizing for production...' && mkdir -p dist && cp -r * dist/ 2>/dev/null || true",
+    "serve:build": "npm run build && cd dist && npx serve -s . -p 3000",
+    "deploy:vercel": "npm run build && vercel --prod",
+    "deploy:netlify": "npm run build && netlify deploy --prod --dir=dist",
+    "deploy:github": "npm run build && echo 'Configure GitHub Pages in repository settings'",
+    "deploy:firebase": "npm run build && firebase deploy",
+    "test": "echo 'No tests specified'",
+    "lint": "echo 'Linting not configured'",
+    "format": "echo 'Formatting not configured'"
+  },
+  "keywords": [
+    "detective",
+    "game",
+    "browser-game",
+    "multiplayer",
+    "turkish",
+    "cyber-noir",
+    "mystery"
+  ],
+  "author": "MiniMax Agent",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.2.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/case-solver-online.git"
+  },
+  "homepage": "https://yourusername.github.io/case-solver-online"
+}

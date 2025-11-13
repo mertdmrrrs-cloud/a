@@ -1,0 +1,29 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://yourdomain.com/sitemap.xml
+
+# Important files
+Allow: /index.html
+Allow: /styles/
+Allow: /scripts/
+
+# Static assets
+Allow: *.css
+Allow: *.js
+Allow: *.png
+Allow: *.jpg
+Allow: *.jpeg
+Allow: *.gif
+Allow: *.svg
+Allow: *.webp
+
+# Exclude sensitive files
+Disallow: .git/
+Disallow: node_modules/
+Disallow: *.log
+Disallow: .env
+
+# Crawl-delay for bots
+Crawl-delay: 1

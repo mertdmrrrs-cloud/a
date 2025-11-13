@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaseSolver Online - Neoİstanbul Dedektif Oyunu</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neo-black': '#1a1a1a',
+                        'neo-gray': '#2a2a2a',
+                        'neo-blue': '#00bcd4',
+                        'neo-purple': '#ff4081',
+                        'neo-green': '#4caf50',
+                        'neo-orange': '#ff9800',
+                        'neo-red': '#f44336'
+                    },
+                    fontFamily: {
+                        'orbitron': ['Orbitron', 'monospace'],
+                        'roboto': ['Roboto', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-neo-black text-white font-roboto overflow-hidden">
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="fixed inset-0 bg-neo-black flex items-center justify-center z-50">
+        <div class="text-center">
+            <div class="animate-spin rounded-full h-32 w-32 border-b-2 border-neo-blue mx-auto mb-4"></div>
+            <h2 class="text-2xl font-orbitron font-bold text-neo-blue">CASE SOLVER ONLINE</h2>
+            <p class="text-gray-400 mt-2">Neoİstanbul Dedektif Oyunu Yükleniyor...</p>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="mainMenu" class="min-h-screen bg-gradient-to-br from-neo-black via-neo-gray to-neo-black hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%2300bcd4" fill-opacity="0.1"%3E%3Ccircle cx="30" cy="30" r="2"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+        
+        <div class="relative z-10 container mx-auto px-4 py-8 min-h-screen flex flex-col">
+            <!-- Header -->
+            <header class="text-center mb-12">
+                <h1 class="text-6xl font-orbitron font-black text-neo-blue mb-2 tracking-wider glow-text">
+                    CASE SOLVER ONLINE
+                </h1>
+                <p class="text-xl text-gray-300 font-orbitron">Neoİstanbul Dedektif Oyunu</p>
+                <div class="mt-4 text-neo-purple text-sm font-orbitron">
+                    <span>🕵️ İnteraktif • 🤖 AI Destekli • 🎯 Çok Oyunculu</span>
+                </div>
+            </header>
+
+            <!-- Game Stats -->
+            <div class="grid grid-cols-4 gap-4 mb-8">
+                <div class="bg-neo-gray/50 backdrop-blur-sm rounded-lg p-4 border border-neo-blue/30">
+                    <div class="text-neo-blue text-2xl font-orbitron font-bold">15</div>
+                    <div class="text-gray-400 text-sm">Çözülen Dava</div>
+                </div>
+                <div class="bg-neo-gray/50 backdrop-blur-sm rounded-lg p-4 border border-neo-green/30">
+                    <div class="text-neo-green text-2xl font-orbitron font-bold">89%</div>
+                    <div class="text-gray-400 text-sm">Başarı Oranı</div>
+                </div>
+                <div class="bg-neo-gray/50 backdrop-blur-sm rounded-lg p-4 border border-neo-purple/30">
+                    <div class="text-neo-purple text-2xl font-orbitron font-bold">23</div>
+                    <div class="text-gray-400 text-sm">Seviye</div>
+                </div>
+                <div class="bg-neo-gray/50 backdrop-blur-sm rounded-lg p-4 border border-neo-orange/30">
+                    <div class="text-neo-orange text-2xl font-orbitron font-bold">5.2h</div>
+                    <div class="text-gray-400 text-sm">Toplam Süre</div>
+                </div>
+            </div>
+
+            <!-- Main Navigation -->
+            <div class="flex-1 flex items-center justify-center">
+                <div class="grid grid-cols-2 gap-8 max-w-4xl w-full">
+                    <button onclick="startNewGame()" class="group bg-gradient-to-r from-neo-blue/20 to-neo-blue/10 backdrop-blur-sm rounded-xl p-8 border border-neo-blue/50 hover:border-neo-blue hover:shadow-lg hover:shadow-neo-blue/25 transition-all duration-300 transform hover:scale-105">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">🎯</div>
+                        <h3 class="text-2xl font-orbitron font-bold text-neo-blue mb-2">Yeni Dava</h3>
+                        <p class="text-gray-400">Rastgele AI oluşturulmuş yeni bir vaka çöz</p>
+                        <div class="mt-4 text-neo-blue text-sm font-orbitron">⏱️ 30-60 dakika</div>
+                    </button>
+
+                    <button onclick="joinMultiplayerGame()" class="group bg-gradient-to-r from-neo-purple/20 to-neo-purple/10 backdrop-blur-sm rounded-xl p-8 border border-neo-purple/50 hover:border-neo-purple hover:shadow-lg hover:shadow-neo-purple/25 transition-all duration-300 transform hover:scale-105">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">👥</div>
+                        <h3 class="text-2xl font-orbitron font-bold text-neo-purple mb-2">Çok Oyunculu</h3>
+                        <p class="text-gray-400">Diğer dedektiflerle birlikte bir davayı çöz</p>
+                        <div class="mt-4 text-neo-purple text-sm font-orbitron">🔴 2-6 oyuncu aktif</div>
+                    </button>
+
+                    <button onclick="openProfile()" class="group bg-gradient-to-r from-neo-green/20 to-neo-green/10 backdrop-blur-sm rounded-xl p-8 border border-neo-green/50 hover:border-neo-green hover:shadow-lg hover:shadow-neo-green/25 transition-all duration-300 transform hover:scale-105">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">👤</div>
+                        <h3 class="text-2xl font-orbitron font-bold text-neo-green mb-2">Profil</h3>
+                        <p class="text-gray-400">İstatistikler, rozetler ve ilerleme</p>
+                        <div class="mt-4 text-neo-green text-sm font-orbitron">🏆 8 rozet kazanıldı</div>
+                    </button>
+
+                    <button onclick="openSettings()" class="group bg-gradient-to-r from-neo-orange/20 to-neo-orange/10 backdrop-blur-sm rounded-xl p-8 border border-neo-orange/50 hover:border-neo-orange hover:shadow-lg hover:shadow-neo-orange/25 transition-all duration-300 transform hover:scale-105">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">⚙️</div>
+                        <h3 class="text-2xl font-orbitron font-bold text-neo-orange mb-2">Ayarlar</h3>
+                        <p class="text-gray-400">Ses, grafik ve oyun ayarları</p>
+                        <div class="mt-4 text-neo-orange text-sm font-orbitron">🔧 Ses: 75% | Grafik: Yüksek</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="text-center text-gray-500 text-sm">
+                <p class="mb-2">🕵️ Alex "Ghost" Demir olarak Neoİstanbul'da karmaşık suç davalarını çöz</p>
+                <p>Son giriş: 13 Kasım 2025, 20:09</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Game Interface -->
+    <div id="gameInterface" class="min-h-screen bg-neo-black hidden">
+        <!-- Game Header -->
+        <header class="bg-neo-gray/90 backdrop-blur-sm border-b border-neo-blue/30 p-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <h1 class="text-neo-blue font-orbitron font-bold text-xl">Neoİstanbul PD</h1>
+                    <span class="text-gray-400">|</span>
+                    <h2 class="text-white font-orbitron">Phantom Patent</h2>
+                    <span class="px-3 py-1 bg-neo-red/20 text-neo-red text-sm rounded-full font-orbitron">AKTİF</span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <div class="text-neo-orange font-orbitron">
+                        <span class="text-sm">⏱️ Süre:</span>
+                        <span id="timer" class="text-lg font-bold">18:45</span>
+                    </div>
+                    <div class="text-neo-green font-orbitron">
+                        <span class="text-sm">✅ İpuçları:</span>
+                        <span class="text-lg font-bold">7/12</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Layout -->
+        <div class="flex h-[calc(100vh-80px)]">
+            <!-- Left Panel - Navigation -->
+            <div class="w-64 bg-neo-gray/50 backdrop-blur-sm border-r border-neo-blue/20 p-4">
+                <nav class="space-y-3">
+                    <button onclick="showSection('investigation')" class="w-full p-3 rounded-lg bg-neo-blue/20 border border-neo-blue/50 text-left hover:bg-neo-blue/30 transition-colors">
+                        🕵️ İnceleme
+                    </button>
+                    <button onclick="showSection('evidence')" class="w-full p-3 rounded-lg bg-gray-700/30 border border-gray-600/30 text-left hover:bg-gray-700/50 transition-colors">
+                        📋 Deliller
+                    </button>
+                    <button onclick="showSection('dialogue')" class="w-full p-3 rounded-lg bg-gray-700/30 border border-gray-600/30 text-left hover:bg-gray-700/50 transition-colors">
+                        💬 Sorgular
+                    </button>
+                    <button onclick="showSection('timeline')" class="w-full p-3 rounded-lg bg-gray-700/30 border border-gray-600/30 text-left hover:bg-gray-700/50 transition-colors">
+                        📅 Zaman Çizelgesi
+                    </button>
+                    <button onclick="showSection('analysis')" class="w-full p-3 rounded-lg bg-gray-700/30 border border-gray-600/30 text-left hover:bg-gray-700/50 transition-colors">
+                        🧠 Analiz
+                    </button>
+                </nav>
+
+                <!-- Quick Evidence -->
+                <div class="mt-6">
+                    <h3 class="text-neo-blue font-orbitron font-bold mb-3 text-sm">Hızlı Erişim</h3>
+                    <div class="space-y-2">
+                        <div class="p-2 bg-neo-blue/10 rounded cursor-pointer hover:bg-neo-blue/20 transition-colors">
+                            <div class="text-xs text-neo-blue">🖼️ Güvenlik Kamerası</div>
+                            <div class="text-xs text-gray-400">19:45 Patent Ofisi</div>
+                        </div>
+                        <div class="p-2 bg-neo-green/10 rounded cursor-pointer hover:bg-neo-green/20 transition-colors">
+                            <div class="text-xs text-neo-green">📄 Patent Dosyası</div>
+                            <div class="text-xs text-gray-400">Ege Soner</div>
+                        </div>
+                        <div class="p-2 bg-neo-orange/10 rounded cursor-pointer hover:bg-neo-orange/20 transition-colors">
+                            <div class="text-xs text-neo-orange">📱 Telefon Kayıtları</div>
+                            <div class="text-xs text-gray-400">3 çağrı</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Panel - Main Content -->
+            <div class="flex-1 p-6 overflow-auto">
+                <!-- Investigation Section -->
+                <div id="investigationSection" class="section-content">
+                    <h2 class="text-3xl font-orbitron font-bold text-neo-blue mb-6">Vaka İncelemesi</h2>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <!-- Case Overview -->
+                        <div class="bg-neo-gray/50 rounded-lg p-6 border border-neo-blue/20">
+                            <h3 class="text-xl font-orbitron text-neo-blue mb-4">📋 Vaka Özeti</h3>
+                            <p class="text-gray-300 mb-4">
+                                Ege Soner adında genç bir yazılım geliştiricisi, RevolutionCode adlı bir AI algoritması için 
+                                patent başvurusu yapmış. Başvurusundan 1 hafta sonra kaybolmuş. Aynı gün Dr. Zeynep Kurali 
+                                aynı algoritma için kendi patent başvurusu yapmış.
+                            </p>
+                            <div class="text-neo-red text-sm font-orbitron">
+                                ⚠️ SUÇ: Patent Dolandırıcılığı + Cinayet
+                            </div>
+                        </div>
+
+                        <!-- Current Location -->
+                        <div class="bg-neo-gray/50 rounded-lg p-6 border border-neo-purple/20">
+                            <h3 class="text-xl font-orbitron text-neo-purple mb-4">📍 Mevcut Lokasyon</h3>
+                            <p class="text-gray-300 mb-4">
+                                Neoİstanbul Tekno Merkezi - Dr. Zeynep'in laboratuvarı. Modern AI araştırma merkezi, 
+                                yüksek güvenlik, çalışan tanıklar mevcut.
+                            </p>
+                            <button class="bg-neo-purple/20 border border-neo-purple/50 text-neo-purple px-4 py-2 rounded hover:bg-neo-purple/30 transition-colors">
+                                🗺️ Harita Göster
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Investigation -->
+                    <div class="mt-6 bg-neo-gray/50 rounded-lg p-6 border border-neo-green/20">
+                        <h3 class="text-xl font-orbitron text-neo-green mb-4">🔍 İnteraktif İnceleme</h3>
+                        <div class="grid grid-cols-3 gap-4">
+                            <button onclick="interactWith('computer')" class="p-4 bg-neo-green/10 rounded-lg border border-neo-green/30 hover:bg-neo-green/20 transition-colors">
+                                <div class="text-2xl mb-2">💻</div>
+                                <div class="font-orbitron text-neo-green">Bilgisayar</div>
+                                <div class="text-xs text-gray-400">Patent verileri</div>
+                            </button>
+                            <button onclick="interactWith('safe')" class="p-4 bg-neo-orange/10 rounded-lg border border-neo-orange/30 hover:bg-neo-orange/20 transition-colors">
+                                <div class="text-2xl mb-2">🔐</div>
+                                <div class="font-orbitron text-neo-orange">Kasa</div>
+                                <div class="text-xs text-gray-400">Gizli dosyalar</div>
+                            </button>
+                            <button onclick="interactWith('camera')" class="p-4 bg-neo-blue/10 rounded-lg border border-neo-blue/30 hover:bg-neo-blue/20 transition-colors">
+                                <div class="text-2xl mb-2">📹</div>
+                                <div class="font-orbitron text-neo-blue">Kamera Sistemi</div>
+                                <div class="text-xs text-gray-400">Güvenlik kayıtları</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Evidence Section -->
+                <div id="evidenceSection" class="section-content hidden">
+                    <h2 class="text-3xl font-orbitron font-bold text-neo-blue mb-6">Delil Analizi</h2>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <!-- Evidence Categories -->
+                        <div class="space-y-4">
+                            <div class="bg-neo-gray/50 rounded-lg p-4 border border-neo-blue/20">
+                                <div class="flex items-center mb-3">
+                                    <span class="text-2xl mr-3">🖼️</span>
+                                    <h3 class="font-orbitron text-neo-blue">Görsel Deliller</h3>
+                                    <span class="ml-auto text-neo-green">4/8</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="p-2 bg-neo-blue/10 rounded cursor-pointer hover:bg-neo-blue/20">
+                                        <div class="text-sm font-orbitron">Güvenlik Kamerası Kaydı</div>
+                                        <div class="text-xs text-gray-400">15 Kasım 19:45 - Patent Ofisi</div>
+                                    </div>
+                                    <div class="p-2 bg-neo-blue/10 rounded cursor-pointer hover:bg-neo-blue/20">
+                                        <div class="text-sm font-orbitron">Araba İçi Fotoğraflar</div>
+                                        <div class="text-xs text-gray-400">Kan lekesi, parmak izi</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-neo-gray/50 rounded-lg p-4 border border-neo-green/20">
+                                <div class="flex items-center mb-3">
+                                    <span class="text-2xl mr-3">📄</span>
+                                    <h3 class="font-orbitron text-neo-green">Dijital Deliller</h3>
+                                    <span class="ml-auto text-neo-green">5/6</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="p-2 bg-neo-green/10 rounded cursor-pointer hover:bg-neo-green/20">
+                                        <div class="text-sm font-orbitron">E-posta Trafiği</div>
+                                        <div class="text-xs text-gray-400">Ege & Zeynep arası</div>
+                                    </div>
+                                    <div class="p-2 bg-neo-green/10 rounded cursor-pointer hover:bg-neo-green/20">
+                                        <div class="text-sm font-orbitron">Banka Transferleri</div>
+                                        <div class="text-xs text-gray-400">50.000 TL şüpheli ödeme</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Evidence Viewer -->
+                        <div class="bg-neo-gray/50 rounded-lg p-6 border border-neo-purple/20">
+                            <h3 class="text-xl font-orbitron text-neo-purple mb-4">🔍 Delil İnceleme</h3>
+                            <div class="bg-neo-black/50 rounded p-4 border border-neo-purple/30">
+                                <div class="text-center">
+                                    <div class="text-6xl mb-4">🖼️</div>
+                                    <p class="text-gray-400 mb-4">Güvenlik Kamerası - 15 Kasım 2045</p>
+                                    <p class="text-neo-blue mb-4">Patent Ofisi, 19:45</p>
+                                    <div class="text-left text-sm">
+                                        <p class="text-gray-300 mb-2">
+                                            <strong>🔍 Analiz:</strong> Dr. Zeynep Kurali bilgisayar terminalinde çalışıyor. 
+                                            Ekranda "Patent Transfer" yazısı görünüyor.
+                                        </p>
+                                        <p class="text-neo-red mb-2">
+                                            <strong>⚠️ Şüpheli:</strong> 19:47'de başka birinin kimlik bilgileriyle giriş yapılıyor.
+                                        </p>
+                                        <p class="text-neo-green">
+                                            <strong>✅ Önemli:</strong> 19:52'de para transferi onaylanıyor.
+                                        </p>
+                                    </div>
+                                    <button class="mt-4 bg-neo-purple/20 border border-neo-purple/50 text-neo-purple px-4 py-2 rounded hover:bg-neo-purple/30 transition-colors">
+                                        🎯 İpuçları Listesine Ekle
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dialogue Section -->
+                <div id="dialogueSection" class="section-content hidden">
+                    <h2 class="text-3xl font-orbitron font-bold text-neo-blue mb-6">Sorgu Odası</h2>
+                    
+                    <div class="grid grid-cols-3 gap-6">
+                        <!-- Suspects List -->
+                        <div class="space-y-3">
+                            <h3 class="font-orbitron text-neo-blue mb-3">👥 Şüpheliler</h3>
+                            <div class="space-y-2">
+                                <button onclick="interrogate('zeynep')" class="w-full p-3 bg-neo-red/20 border border-neo-red/50 text-left rounded hover:bg-neo-red/30 transition-colors">
+                                    <div class="font-orbitron text-neo-red">Dr. Zeynep Kurali</div>
+                                    <div class="text-xs text-gray-400">AI Araştırmacısı</div>
+                                    <div class="text-xs text-neo-red">🟢 Aktif Sorgu</div>
+                                </button>
+                                <button onclick="interrogate('selin')" class="w-full p-3 bg-gray-700/30 border border-gray-600/30 text-left rounded hover:bg-gray-700/50 transition-colors">
+                                    <div class="font-orbitron text-white">Selin Akar</div>
+                                    <div class="text-xs text-gray-400">Corporate Lawyer</div>
+                                    <div class="text-xs text-gray-400">🟡 Müsait</div>
+                                </button>
+                                <button onclick="interrogate('mert')" class="w-full p-3 bg-gray-700/30 border border-gray-600/30 text-left rounded hover:bg-gray-700/50 transition-colors">
+                                    <div class="font-orbitron text-white">Mert Alkan</div>
+                                    <div class="text-xs text-gray-400">Eski Hacker</div>
+                                    <div class="text-xs text-gray-400">🟡 Müsait</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Dialogue Interface -->
+                        <div class="col-span-2 bg-neo-gray/50 rounded-lg p-6 border border-neo-blue/20">
+                            <div class="flex items-center mb-4">
+                                <div class="w-16 h-16 bg-neo-blue/20 rounded-full flex items-center justify-center text-2xl mr-4">👩‍🔬</div>
+                                <div>
+                                    <h3 class="font-orbitron text-neo-blue text-xl">Dr. Zeynep Kurali</h3>
+                                    <p class="text-gray-400">Tekno Merkezi - AI Araştırmacısı</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-neo-black/50 rounded p-4 mb-4 border border-neo-blue/30">
+                                <p class="text-gray-300">
+                                    "Merhaba, bu sabah çok zorlu bir deneyim yaşadım. Ege'nin kaybolduğunu duyduğumda 
+                                    çok şaşırdım. Onunla teknik konularda sık tartışırdık ama hiçbir zaman ciddi 
+                                    bir anlaşmazlığımız olmamıştı..."
+                                </p>
+                                <div class="mt-3 text-sm text-neo-blue">
+                                    <div class="flex items-center space-x-4">
+                                        <span>🟢 Güvenilir: 23%</span>
+                                        <span>🟡 Şüpheli: 67%</span>
+                                        <span>🔴 Yalancı: 10%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2 mb-4">
+                                <h4 class="font-orbitron text-neo-blue">💬 Önceden Hazırlanan Sorular:</h4>
+                                <div class="space-y-2">
+                                    <button onclick="askQuestion('patent')" class="w-full p-2 bg-neo-blue/10 border border-neo-blue/30 text-left rounded hover:bg-neo-blue/20 transition-colors text-sm">
+                                        "Patent başvurusu gerçekten sizin miydi?"
+                                    </button>
+                                    <button onclick="askQuestion('relationship')" class="w-full p-2 bg-neo-blue/10 border border-neo-blue/30 text-left rounded hover:bg-neo-blue/20 transition-colors text-sm">
+                                        "Ege ile ilişkiniz nasıldı?"
+                                    </button>
+                                    <button onclick="askQuestion('alibi')" class="w-full p-2 bg-neo-blue/10 border border-neo-blue/30 text-left rounded hover:bg-neo-blue/20 transition-colors text-sm">
+                                        "O gün ne yaptınız?"
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <h4 class="font-orbitron text-neo-blue">✏️ Özel Soru Sor:</h4>
+                                <div class="flex space-x-2">
+                                    <input type="text" id="customQuestion" placeholder="Sizin sorunuzu buraya yazın..." 
+                                           class="flex-1 p-2 bg-neo-black/50 border border-neo-blue/30 rounded text-white placeholder-gray-400">
+                                    <button onclick="askCustomQuestion()" class="bg-neo-blue/20 border border-neo-blue/50 text-neo-blue px-4 py-2 rounded hover:bg-neo-blue/30 transition-colors">
+                                        Sor
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Section -->
+                <div id="timelineSection" class="section-content hidden">
+                    <h2 class="text-3xl font-orbitron font-bold text-neo-blue mb-6">Zaman Çizelgesi</h2>
+                    
+                    <div class="bg-neo-gray/50 rounded-lg p-6 border border-neo-blue/20">
+                        <div class="space-y-6">
+                            <!-- Timeline Item 1 -->
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0 w-20 text-right">
+                                    <div class="text-neo-blue font-orbitron font-bold">14:30</div>
+                                    <div class="text-gray-400 text-sm">15 Kasım</div>
+                                </div>
+                                <div class="flex-shrink-0 w-4 h-4 bg-neo-blue rounded-full mt-1"></div>
+                                <div class="flex-1 bg-neo-blue/10 rounded-lg p-4">
+                                    <h4 class="font-orbitron text-neo-blue">Ege'nin Kaybolması</h4>
+                                    <p class="text-gray-300 text-sm">Ege işten çıkıyor. Metro istasyonunda tanıklar onu Dr. Zeynep ile konuşurken görüyor.</p>
+                                    <div class="mt-2 flex space-x-2">
+                                        <span class="px-2 py-1 bg-neo-blue/20 text-neo-blue text-xs rounded">📹 Tanık İfadesi</span>
+                                        <span class="px-2 py-1 bg-neo-green/20 text-neo-green text-xs rounded">✅ Doğrulandı</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Timeline Item 2 -->
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0 w-20 text-right">
+                                    <div class="text-neo-orange font-orbitron font-bold">19:45</div>
+                                    <div class="text-gray-400 text-sm">15 Kasım</div>
+                                </div>
+                                <div class="flex-shrink-0 w-4 h-4 bg-neo-orange rounded-full mt-1"></div>
+                                <div class="flex-1 bg-neo-orange/10 rounded-lg p-4">
+                                    <h4 class="font-orbitron text-neo-orange">Dr. Zeynep'in Aktivitesi</h4>
+                                    <p class="text-gray-300 text-sm">Patent ofisinde Ege'nin dosyasını görüntülüyor. Güvenlik kameralarında para transferi görünüyor.</p>
+                                    <div class="mt-2 flex space-x-2">
+                                        <span class="px-2 py-1 bg-neo-orange/20 text-neo-orange text-xs rounded">🖼️ CCTV Kaydı</span>
+                                        <span class="px-2 py-1 bg-neo-purple/20 text-neo-purple text-xs rounded">🧠 AI Analiz</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Timeline Item 3 -->
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0 w-20 text-right">
+                                    <div class="text-neo-red font-orbitron font-bold">21:15</div>
+                                    <div class="text-gray-400 text-sm">15 Kasım</div>
+                                </div>
+                                <div class="flex-shrink-0 w-4 h-4 bg-neo-red rounded-full mt-1"></div>
+                                <div class="flex-1 bg-neo-red/10 rounded-lg p-4">
+                                    <h4 class="font-orbitron text-neo-red">Ege'nin Arabası Bulunması</h4>
+                                    <p class="text-gray-300 text-sm">Metropolis Garaj'da boş araba bulunuyor. İçinde kan lekesi var, anahtarlar arabanın içinde.</p>
+                                    <div class="mt-2 flex space-x-2">
+                                        <span class="px-2 py-1 bg-neo-red/20 text-neo-red text-xs rounded">🔬 Fiziksel Delil</span>
+                                        <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 text-xs rounded">⚠️ Kritik</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Timeline Item 4 -->
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0 w-20 text-right">
+                                    <div class="text-neo-green font-orbitron font-bold">10:30</div>
+                                    <div class="text-gray-400 text-sm">16 Kasım</div>
+                                </div>
+                                <div class="flex-shrink-0 w-4 h-4 bg-neo-green rounded-full mt-1"></div>
+                                <div class="flex-1 bg-neo-green/10 rounded-lg p-4">
+                                    <h4 class="font-orbitron text-neo-green">Dr. Zeynep'in Patent Başvurusu</h4>
+                                    <p class="text-gray-300 text-sm">Dr. Zeynep aynı algoritma için kendi patent başvurusu yapıyor.</p>
+                                    <div class="mt-2 flex space-x-2">
+                                        <span class="px-2 py-1 bg-neo-green/20 text-neo-green text-xs rounded">📄 Resmi Doküman</span>
+                                        <span class="px-2 py-1 bg-neo-red/20 text-neo-red text-xs rounded">🎯 Ana İpucu</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Section -->
+                <div id="analysisSection" class="section-content hidden">
+                    <h2 class="text-3xl font-orbitron font-bold text-neo-blue mb-6">AI Destekli Analiz</h2>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <!-- Connection Map -->
+                        <div class="bg-neo-gray/50 rounded-lg p-6 border border-neo-blue/20">
+                            <h3 class="text-xl font-orbitron text-neo-blue mb-4">🧩 İpucu Bağlantı Haritası</h3>
+                            <div class="bg-neo-black/50 rounded p-4 border border-neo-blue/30">
+                                <div class="text-center text-sm">
+                                    <div class="mb-4">
+                                        <span class="px-3 py-1 bg-neo-blue/20 text-neo-blue rounded-full">Ege Soner</span>
+                                    </div>
+                                    <div class="mb-4">⬇️</div>
+                                    <div class="mb-4">
+                                        <span class="px-3 py-1 bg-neo-red/20 text-neo-red rounded-full">Patent Algoritması</span>
+                                    </div>
+                                    <div class="mb-4">⬇️</div>
+                                    <div class="mb-4">
+                                        <span class="px-3 py-1 bg-neo-purple/20 text-neo-purple rounded-full">Dr. Zeynep Kurali</span>
+                                    </div>
+                                    <div class="mb-4">⬇️</div>
+                                    <div>
+                                        <span class="px-3 py-1 bg-neo-green/20 text-neo-green rounded-full">Banka Transferi</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Insights -->
+                        <div class="space-y-4">
+                            <div class="bg-neo-gray/50 rounded-lg p-4 border border-neo-purple/20">
+                                <h3 class="font-orbitron text-neo-purple mb-3">🤖 AI İçgörüleri</h3>
+                                <div class="space-y-3">
+                                    <div class="p-3 bg-neo-red/10 rounded border-l-4 border-neo-red">
+                                        <div class="font-orbitron text-neo-red text-sm">⚠️ Yüksek Güven</div>
+                                        <p class="text-gray-300 text-sm mt-1">Dr. Zeynep'in patent başvurusu, Ege'nin algoritmasının birebir kopyası.</p>
+                                    </div>
+                                    <div class="p-3 bg-neo-orange/10 rounded border-l-4 border-neo-orange">
+                                        <div class="font-orbitron text-neo-orange text-sm">📊 Orta Güven</div>
+                                        <p class="text-gray-300 text-sm mt-1">Banka transferleri şüpheli zamanlamada gerçekleşmiş.</p>
+                                    </div>
+                                    <div class="p-3 bg-neo-green/10 rounded border-l-4 border-neo-green">
+                                        <div class="font-orbitron text-neo-green text-sm">✅ Doğrulanmış</div>
+                                        <p class="text-gray-300 text-sm mt-1">CCTV kayıtları, Dr. Zeynep'in patent ofisinde olduğunu kanıtlıyor.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-neo-gray/50 rounded-lg p-4 border border-neo-blue/20">
+                                <h3 class="font-orbitron text-neo-blue mb-3">🎯 Suçlu Olasılıkları</h3>
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-neo-red">Dr. Zeynep Kurali</span>
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-24 bg-neo-black/50 rounded-full h-2">
+                                                <div class="bg-neo-red h-2 rounded-full" style="width: 85%"></div>
+                                            </div>
+                                            <span class="text-neo-red text-sm">85%</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-gray-400">Selin Akar</span>
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-24 bg-neo-black/50 rounded-full h-2">
+                                                <div class="bg-gray-500 h-2 rounded-full" style="width: 25%"></div>
+                                            </div>
+                                            <span class="text-gray-400 text-sm">25%</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-gray-400">Mert Alkan</span>
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-24 bg-neo-black/50 rounded-full h-2">
+                                                <div class="bg-gray-500 h-2 rounded-full" style="width: 15%"></div>
+                                            </div>
+                                            <span class="text-gray-400 text-sm">15%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Decision -->
+                    <div class="mt-6 bg-gradient-to-r from-neo-red/20 to-neo-red/10 rounded-lg p-6 border border-neo-red/50">
+                        <h3 class="text-2xl font-orbitron text-neo-red mb-4">🎯 Karar Anı</h3>
+                        <p class="text-gray-300 mb-4">Tüm delilleri topladınız. Şimdi suçluyu belirleme zamanı.</p>
+                        <div class="flex space-x-4">
+                            <button onclick="makeAccusation()" class="bg-neo-red/20 border border-neo-red/50 text-neo-red px-6 py-3 rounded hover:bg-neo-red/30 transition-colors font-orbitron font-bold">
+                                🎯 Suçlu Olarak İlan Et
+                            </button>
+                            <button onclick="reviewEvidence()" class="bg-neo-blue/20 border border-neo-blue/50 text-neo-blue px-6 py-3 rounded hover:bg-neo-blue/30 transition-colors">
+                                🔍 Delilleri Yeniden İncele
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Multiplayer Chat -->
+            <div id="multiplayerChat" class="w-80 bg-neo-gray/50 backdrop-blur-sm border-l border-neo-blue/20 p-4 hidden">
+                <h3 class="font-orbitron text-neo-blue mb-4">💬 Ekip Sohbeti</h3>
+                
+                <!-- Chat Messages -->
+                <div id="chatMessages" class="h-64 overflow-y-auto mb-4 space-y-2">
+                    <div class="p-2 bg-neo-blue/10 rounded text-sm">
+                        <div class="font-orbitron text-neo-blue">GhostDetective:</div>
+                        <div class="text-gray-300">Patent dosyasında şüpheli bir şey var</div>
+                        <div class="text-gray-500 text-xs">20:08</div>
+                    </div>
+                    <div class="p-2 bg-neo-green/10 rounded text-sm">
+                        <div class="font-orbitron text-neo-green">DetectiveAnna:</div>
+                        <div class="text-gray-300">Dr. Zeynep'in banka kayıtlarına bakın</div>
+                        <div class="text-gray-500 text-xs">20:10</div>
+                    </div>
+                    <div class="p-2 bg-neo-purple/10 rounded text-sm">
+                        <div class="font-orbitron text-neo-purple">CyberSherlock:</div>
+                        <div class="text-gray-300">CCTV kaydında para transferi görünüyor</div>
+                        <div class="text-gray-500 text-xs">20:12</div>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="flex space-x-2">
+                    <input type="text" id="chatInput" placeholder="Mesajınızı yazın..." 
+                           class="flex-1 p-2 bg-neo-black/50 border border-neo-blue/30 rounded text-white placeholder-gray-400 text-sm">
+                    <button onclick="sendChatMessage()" class="bg-neo-blue/20 border border-neo-blue/50 text-neo-blue px-3 py-2 rounded hover:bg-neo-blue/30 transition-colors">
+                        📤
+                    </button>
+                </div>
+
+                <!-- Team Status -->
+                <div class="mt-4 pt-4 border-t border-neo-blue/20">
+                    <h4 class="font-orbitron text-neo-blue text-sm mb-2">👥 Ekip Durumu</h4>
+                    <div class="space-y-1 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="text-neo-blue">🟢 Sen</span>
+                            <span class="text-gray-400">Aktif</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-neo-green">🟢 DetectiveAnna</span>
+                            <span class="text-gray-400">Çeviri inceliyor</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-neo-purple">🟢 CyberSherlock</span>
+                            <span class="text-gray-400">Banka kayıtları</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-neo-orange">🟡 DetectiveMike</span>
+                            <span class="text-gray-400">Uzakta</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/game.js"></script>
+    <script src="scripts/ai.js"></script>
+    <script src="scripts/multiplayer.js"></script>
+</body>
+</html>
